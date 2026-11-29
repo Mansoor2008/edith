@@ -1,0 +1,34 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# User data, logs, caches, and generated build artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.build-venv/
+.exe-build-env/
+.cache/
+.godot-appdata/
+build/
+dist/
+output/
+tmp/
+edith_adb_data/
+platform-tools/
+export_templates/
+feature_profiles/
+text_editor_themes/
+presentations/
+*.exe
+
+# Separate GATECRASH project files inside this workspace
+/Gatecrash_3D_Project/
+/PuzzleValidation.gd
+/PuzzleValidation.gd.uid
+/button_a_wiring.svg

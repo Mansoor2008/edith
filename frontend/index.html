@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.D.I.T.H — Personal AI</title>
+  <link rel="stylesheet" href="/static/style.css?v=13" onerror="this.onerror=null;this.href='./style.css'" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- HUD Background Grid -->
+  <div class="hud-grid"></div>
+  <div class="scanline"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="presentation">
+          <circle cx="24" cy="24" r="21" />
+          <path d="M24 4v40M4 24h40M10 10l28 28M38 10 10 38M24 4 13 13l11 3 11-3L24 4Zm0 40 8-13-8-5-8 5 8 13Zm-9-17-9-4m27 4 9-4m-27 1-8-9m23 9 8-9" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="logo">E.D.I.T.H</div>
+        <div class="brand-subtitle">PERSONAL INTELLIGENCE</div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Connecting...</span>
+      <span class="divider">|</span>
+      <span id="aiProvider">AI: --</span>
+      <span class="divider">|</span>
+      <span id="deviceStatus">📱 No device</span>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="main-layout">
+
+    <!-- Left Panel - Quick Actions -->
+    <aside class="panel left-panel">
+      <div class="panel-title"><span class="section-kicker">01</span> QUICK ACTIONS</div>
+
+      <div class="action-group">
+        <div class="action-label">📱 PHONE</div>
+        <button class="action-btn" onclick="phoneCommand('unlock my phone')">🔓 Unlock</button>
+        <button class="action-btn" onclick="phoneCommand('lock my phone')">🔒 Lock</button>
+        <button class="action-btn" onclick="phoneCommand('take screenshot')">📸 Screenshot</button>
+        <button class="action-btn" onclick="phoneCommand('get battery level')">🔋 Battery</button>
+      </div>
+
+      <div class="action-group">
+        <div class="action-label">🎵 MEDIA</div>
+        <button class="action-btn" onclick="phoneCommand('open youtube')">▶ YouTube</button>
+        <button class="action-btn" onclick="phoneCommand('open spotify')">🎵 Spotify</button>
+      </div>
+
+      <div class="action-group">
+        <div class="action-label">🔍 RESEARCH</div>
+        <button class="action-btn" onclick="quickResearch()">🔍 Web Search</button>
+        <button class="action-btn" onclick="getNews()">📰 Latest News</button>
+      </div>
+
+      <div class="action-group">
+        <div class="action-label">🧠 MEMORY</div>
+        <button class="action-btn" onclick="showHistory()">📜 History</button>
+        <button class="action-btn" onclick="clearChat()">🗑 Clear</button>
+      </div>
+    </aside>
+
+    <!-- Center - Chat Interface -->
+    <section class="chat-section">
+
+      <!-- Voice-first spider HUD -->
+      <div class="reactor-container voice-hud" id="voiceHud">
+        <div class="hud-eyebrow"><span class="hud-live-dot"></span> SPIDER SYSTEMS · VOICE INTERFACE</div>
+        <div class="hud-orb" aria-label="EDITH voice control">
+          <div class="hud-ticks"></div>
+          <div class="hud-orbit hud-orbit-outer"></div>
+          <div class="hud-orbit hud-orbit-middle"></div>
+          <div class="hud-orbit hud-orbit-inner"></div>
+          <div class="hud-core-halo"></div>
+          <button class="reactor" id="reactor" onclick="toggleVoice()" title="Tap and speak to EDITH" aria-label="Tap to speak to EDITH">
+            <svg class="spider-emblem" viewBox="0 0 120 120" aria-hidden="true">
+              <path class="spider-web" d="M60 8v30M60 82v30M8 60h30M82 60h30M23 23l22 22M75 75l22 22M97 23 75 45M45 75 23 97" />
+              <path class="spider-web" d="M30 30c18 8 42 8 60 0M30 90c18-8 42-8 60 0M30 30c8 18 8 42 0 60M90 30c-8 18-8 42 0 60" />
+              <path class="spider-legs" d="m48 48-15-11-18 3m18-3-3-17m42 28 15-11 18 3m-18-3 3-17M46 57 27 53 13 64m19-11-7-17m49 21 19-4 14 11m-19-11 7-17M47 68 31 81 15 80m16 1-2 17m44-30 16 13 16-1m-16 1 2 17" />
+              <path class="spider-body" d="M60 37c-9 0-14 7-13 15-8 8-10 21-6 32 3 9 11 16 19 20 8-4 16-11 19-20 4-11 2-24-6-32 1-8-4-15-13-15Z" />
+              <path class="spider-mark" d="M60 43v54M48 53l12 9 12-9M43 70l17 8 17-8M47 88l13-4 13 4" />
+            </svg>
+          </button>
+          <div class="hud-orb-label">E.D.I.T.H</div>
+        </div>
+        <div class="hud-readout" id="voiceStatus" aria-live="polite">VOICE SYSTEM READY</div>
+        <div class="greeting" id="greeting">Good evening, Boss</div>
+        <div class="hud-caption">Clap once to wake EDITH, then speak. Microphone access is required.</div>
+        <button class="hud-wake-button" id="wakeWordHeroBtn" onclick="toggleWakeWord()" aria-pressed="false">🕷 &nbsp; ENABLE “SPIDEY” WAKE WORD</button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div class="chat-container" id="chatContainer">
+        <div class="message edith-message">
+          <div class="message-avatar">E</div>
+          <div class="message-content">
+            <div class="message-sender">EDITH</div>
+            <div class="message-text">Good evening, Boss. All systems are online and ready. How can I assist you today?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="messageInput"
+            class="message-input"
+            placeholder="Say something to EDITH..."
+            autocomplete="off"
+          />
+          <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice Input">
+            🎤
+          </button>
+          <button class="voice-btn wake-word-btn" id="wakeWordBtn" onclick="toggleWakeWord()" title="Turn on Spidey wake word. Browser speech recognition may send audio to its speech service." aria-label="Toggle Spidey wake word" aria-pressed="false">
+            🕷️
+          </button>
+          <button class="voice-btn voice-reply-btn" id="voiceReplyBtn" onclick="toggleVoiceReplies()" title="Turn spoken replies off" aria-pressed="true">
+            🔊
+          </button>
+          <button class="send-btn" onclick="sendMessage()">
+            <span>SEND</span>
+            <div class="send-arrow">▶</div>
+          </button>
+        </div>
+        <div class="recording-indicator" id="recordingIndicator">
+          <div class="rec-dot"></div>
+          <span>Recording... Click mic to stop</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel - System Info -->
+    <aside class="panel right-panel">
+      <div class="panel-title"><span class="section-kicker">STATUS</span> SYSTEM</div>
+
+      <div class="info-block">
+        <div class="info-label">AI MODEL</div>
+        <div class="info-value" id="modelInfo">--</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">MEMORY</div>
+        <div class="info-value" id="memoryInfo">0 msgs</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">DEVICES</div>
+        <div class="info-value" id="devicesInfo">Scanning...</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">LOCAL TIME</div>
+        <div class="info-value" id="clockDisplay">--:--:--</div>
+      </div>
+
+      <div class="panel-title" style="margin-top:20px">🛡️ WINDOWS SECURITY</div>
+      <div class="connect-form">
+        <div class="knowledge-help" id="securityStatus" aria-live="polite">Checking Microsoft Defender…</div>
+        <div class="knowledge-help">You can also say “EDITH, run a quick scan.”</div>
+        <button class="action-btn" id="securityRefreshBtn" onclick="refreshSecurityStatus()">↻ Check protection</button>
+        <button class="action-btn" id="securityQuickScanBtn" onclick="runSecurityQuickScan()">🛡️ Run quick scan</button>
+        <input type="file" id="securityFile" class="mini-input" aria-label="Choose a file to scan" />
+        <button class="action-btn" id="securityFileScanBtn" onclick="scanSelectedFile()">🔎 Scan selected file</button>
+        <div class="knowledge-help" id="securityResult" aria-live="polite">Choose a file up to 50 MB. EDITH passes it to Microsoft Defender on this PC; this does not replace real-time protection.</div>
+      </div>
+
+      <div class="panel-title" style="margin-top:20px">📚 TEACH EDITH</div>
+      <div class="connect-form">
+        <div class="knowledge-help">Add class notes, project files, or instructions. EDITH keeps them as local reference material and uses matching details in related answers.</div>
+        <input type="file" id="knowledgeFiles" class="mini-input" accept=".pdf,.docx,.txt,.md" multiple aria-label="Choose reference files" />
+        <div class="knowledge-help">PDF, Word, text, or Markdown · Up to 12 MB per file</div>
+        <button class="action-btn" id="uploadKnowledgeBtn" onclick="uploadKnowledgeFiles()">📎 Add files to EDITH</button>
+        <div class="knowledge-help" id="knowledgeStatus" aria-live="polite"></div>
+        <div class="knowledge-list" id="knowledgeList"></div>
+      </div>
+
+      <div class="panel-title" style="margin-top:20px">🔌 CONNECT PHONE</div>
+      <div class="connect-form">
+        <input type="text" id="androidIp" class="mini-input" placeholder="Android IP (e.g. 192.168.1.5)" />
+        <input type="text" id="androidPairingPort" class="mini-input" placeholder="Pairing port (Android 11+, optional)" />
+        <input type="text" id="androidPairingCode" class="mini-input" placeholder="6-digit pairing code (optional)" />
+        <input type="text" id="androidConnectPort" class="mini-input" placeholder="Connection port (default 5555)" />
+        <button class="action-btn" onclick="connectAndroid()">Connect Android</button>
+        <button class="action-btn" onclick="connectIOS()">Connect iPhone</button>
+      </div>
+
+      <div class="panel-title" style="margin-top:20px">📝 REMEMBER</div>
+      <div class="connect-form">
+        <input type="text" id="rememberKey" class="mini-input" placeholder="Key (e.g. my_hobby)" />
+        <input type="text" id="rememberValue" class="mini-input" placeholder="Value (e.g. coding)" />
+        <button class="action-btn" onclick="rememberFact()">💾 Save Fact</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js?v=15" onerror="this.onerror=null;this.src='./app.js'"></script>
+</body>
+</html>
